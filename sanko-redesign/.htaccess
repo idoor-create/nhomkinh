@@ -1,0 +1,5 @@
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^san-pham/([^/]+)/?$ product-detail.php?slug=$1 [L,QSA]
+RewriteRule ^danh-muc/([^/]+)/?$ category.php?slug=$1 [L,QSA]

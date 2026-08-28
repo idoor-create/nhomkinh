@@ -1,0 +1,2 @@
+<?php session_start(); if (empty($_SESSION['admin_id'])) { header('Location: /admin/login.php'); exit; } ?>
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/admin/assets/admin.css"><title><?= htmlspecialchars($adminTitle ?? 'Quản trị Sanko') ?></title></head><body><aside><a href="/admin/">SANKO ADMIN</a><a href="/admin/products.php">Sản phẩm</a><a href="/admin/categories.php">Danh mục</a><a href="/admin/login.php?logout=1">Đăng xuất</a></aside><main class="admin-main">
