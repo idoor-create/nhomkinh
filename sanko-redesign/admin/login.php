@@ -1,0 +1,5 @@
+<?php
+session_start(); require __DIR__ . '/../config/database.php';
+if (isset($_GET['logout'])) { session_destroy(); header('Location: /admin/login.php'); exit; }
+$error = ''; if ($_SERVER['REQUEST_METHOD'] === 'POST') { $stmt = database()->prepare('SELECT * FROM users WHERE username=?'); $stmt->execute([$_POST['username'] ?? '']); $user = $stmt->fetch(); if ($user && password_verify($_POST['password'] ?? '', $user['password'])) { $_SESSION['admin_id'] = $user['id']; header('Location: /admin/'); exit; } $error = 'Thông tin đăng nhập không chính xác.'; }
+?><!doctype html><html lang="vi"><head><meta charset="utf-8"><link rel="stylesheet" href="/admin/assets/admin.css"><title>Đăng nhập quản trị</title></head><body class="login-page"><form method="post"><h1>SANKO ADMIN</h1><?php if ($error): ?><p class="error"><?= $error ?></p><?php endif; ?><input name="username" placeholder="Tên đăng nhập" required><input type="password" name="password" placeholder="Mật khẩu" required><button>Đăng nhập</button></form></body></html>

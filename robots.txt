@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /config.php
+Disallow: /database.sql
+Sitemap: http://localhost/nhomkinh/sitemap.php

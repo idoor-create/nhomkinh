@@ -1,0 +1,3 @@
+<?php require __DIR__ . '/../config/database.php'; $adminTitle = 'Quản lý sản phẩm'; require __DIR__ . '/includes/header.php'; $products = database()->query('SELECT p.*, c.name category_name FROM products p LEFT JOIN categories c ON c.id=p.category_id ORDER BY p.created_at DESC')->fetchAll(); ?>
+<h1>Quản lý sản phẩm</h1><table><tr><th>Tên</th><th>Danh mục</th><th>Giá</th><th>SKU</th></tr><?php foreach ($products as $item): ?><tr><td><?= htmlspecialchars($item['name']) ?></td><td><?= htmlspecialchars($item['category_name'] ?? '—') ?></td><td><?= number_format((float)$item['price'], 0, ',', '.') ?> đ</td><td><?= htmlspecialchars($item['sku']) ?></td></tr><?php endforeach; ?></table>
+<?php require __DIR__ . '/includes/footer.php'; ?>
